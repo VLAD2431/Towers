@@ -459,6 +459,10 @@ public class GameManager {
             spawnRift(current); startParticleTask(current); startRiftAmbient(current);
             if (resume && data.waveStarted()) { stopRiftAmbient(id); scheduleWave(current); }
             quests.save(id);
+            if (current.getOpenInventory().getTopInventory().getHolder() instanceof VLADMIX90.towers.menu.MenuHolder holder
+                    && holder.type() == VLADMIX90.towers.menu.MenuType.CHUNK_MAP && !holder.preview()) {
+                menus.openChunkMap(current, MenuManager.ChunkMapView.READY);
+            }
         });
     }
 
